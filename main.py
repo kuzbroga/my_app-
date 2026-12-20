@@ -5,7 +5,7 @@ import sys
 # QMainWindow — главное окно приложения с готовым каркасом: заголовком, меню-баром, панелями инструментов,
 # статус-баром и центральной областью для содержимого.
 # QTabWidget — контейнер-«блокнот» с вкладками, который показывает нужный виджет при клике по корешку и сам прячет остальные.
-from PyQt5.QtWidgets import QApplication, QMainWindow, QTabWidget
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTabWidget, Qlabel
 from input_tab import InputTab
 from chart_tab import ChartTab
 
@@ -18,6 +18,10 @@ class MainWindow(QMainWindow):                   # главное окно: на
         tabs.addTab(InputTab(), 'Ввод данных')   # вкладка 1
         tabs.addTab(ChartTab(), 'Диаграмма')     # вкладка 2
         self.setCentralWidget(tabs)              # центральный виджет окна (только один)
+
+       self.name_label = QLabel("Разработчик Кузнецова Е.Д.")
+       self.name_label.setAlignment(Qt.AlignCenter)
+       self.setCentralWidget(self.name__label)
 
 
 if __name__ == '__main__':                       # запуск только при прямом вызове файла
